@@ -1,0 +1,209 @@
+/* Spotter 0–48 hour corridor forecast controls */
+.forecast-control {
+  margin-top: 20px;
+  padding: 20px 22px 17px;
+  background: #ffffff;
+  border: 1px solid #e7ece8;
+  border-radius: 10px;
+}
+
+.forecast-control-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.forecast-control-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+
+.forecast-control-heading p {
+  margin: 7px 0 0;
+  color: #829087;
+  font-size: 11px;
+}
+
+.forecast-hour-value {
+  min-width: 65px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #eaf6ef;
+  color: #238b62;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-slider {
+  display: block;
+  width: 100%;
+  margin: 22px 0 8px;
+  accent-color: #238b62;
+  cursor: pointer;
+}
+
+.forecast-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #87948b;
+  font-size: 9px;
+}
+
+.forecast-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #edf1ed;
+}
+
+.forecast-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #68766e;
+  font-size: 10px;
+}
+
+.forecast-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+  .forecast-control {
+    padding: 16px;
+  }
+
+  .forecast-slider-labels {
+    font-size: 8px;
+  }
+
+  .forecast-legend {
+    gap: 10px;
+  }
+}
+
+.risk-dot.unknown { background: #87938c; }
+
+
+/* Checkpoint popups: constrain the outer popup, not only its inner content.
+   This keeps long weather details scrollable inside the map panel. */
+.maplibregl-popup.spotter-checkpoint-popup {
+  max-width: min(320px, calc(100vw - 32px)) !important;
+}
+
+.maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-content {
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 32px));
+  max-height: 235px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 13px;
+  border: 1px solid #e5ebe6;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(20, 37, 30, 0.18);
+}
+
+.maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-close-button {
+  top: 7px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #65736b;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-close-button:hover {
+  background: #edf4ef;
+  color: #17251f;
+}
+
+.checkpoint-popup-content {
+  width: 100%;
+  min-width: 0;
+  color: #26362d;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.checkpoint-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 20px 9px 0;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.checkpoint-popup-title {
+  color: #17251f;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.checkpoint-popup-risk {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.checkpoint-popup-row {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.9fr) minmax(0, 1.1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 5px 0;
+  border-bottom: 1px solid #f1f3f1;
+}
+
+.checkpoint-popup-row:last-child {
+  border-bottom: 0;
+}
+
+.checkpoint-popup-label {
+  color: #7b8980;
+}
+
+.checkpoint-popup-value {
+  min-width: 0;
+  color: #26362d;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-content::-webkit-scrollbar-thumb {
+  background: #cbd7ce;
+  border-radius: 999px;
+}
+
+.maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .maplibregl-popup.spotter-checkpoint-popup .maplibregl-popup-content {
+    max-height: 210px;
+  }
+}
